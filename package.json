@@ -1,0 +1,70 @@
+{
+  "name": "@stratabox/sdk",
+  "version": "0.1.1",
+  "description": "Official zero-dependency TypeScript/JavaScript SDK for StrataBox high-density elastic sandboxes",
+  "keywords": [
+    "stratabox",
+    "sandbox",
+    "ai-agents",
+    "rl",
+    "microvm",
+    "firecracker",
+    "containers",
+    "typescript",
+    "sdk"
+  ],
+  "homepage": "https://github.com/stratabox/stratabox-sdk-js#readme",
+  "bugs": {
+    "url": "https://github.com/stratabox/stratabox-sdk-js/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stratabox/stratabox-sdk-js.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "license": "MIT OR Apache-2.0",
+  "author": "veralbor <openstrata@gmail.com>",
+  "type": "module",
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.cts",
+        "default": "./dist/cjs/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README_CN.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then((fs) => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/postbuild.mjs",
+    "typecheck": "tsc -p tsconfig.esm.json --noEmit",
+    "test": "node --test test/*.test.mjs test/*.test.cjs",
+    "test:live": "node --test test/live_cluster.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^26.6.7",
+    "typescript": "^7.0.2"
+  }
+}
